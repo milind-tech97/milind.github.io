@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Dashboard Analysis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PAGE LAYOUT */
+        .project-page {
+            max-width: 950px;
+            margin: 14rem auto 8rem auto;
+            padding: 0 2rem;
+            font-size: 1.7rem;
+            line-height: 2.8rem;
+        }
+
+        /* CLEAN TITLE */
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .project-title {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: inline-block;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--main-color);
+        }
+
+        /* SECTION HEADERS */
+        .project-page h3 {
+            color: var(--main-color);
+            margin-top: 3.5rem;
+            margin-bottom: 1rem;
+            font-size: 2.4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Underline on hover ONLY */
+        .project-page h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+        .project-page h3:hover::after {
+            width: 100%;
+        }
+
+        /* PARAGRAPH + LIST SPACING */
+        .project-page p,
+        .project-page ul {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-page ul {
+            margin-left: 2rem;
+        }
+
+        /* BACK BUTTON — SINGLE UNDERLINE ON HOVER */
+        .back-btn {
+            font-size: 1.8rem;
+            color: var(--main-color);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .back-btn::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+        .back-btn:hover::after {
+            width: 100%;
+        }
+
+        /* OLD-STYLE PROJECT SCREENSHOT GRID */
+        .gallery {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 1.2rem;
+            border: 1px solid rgba(0,255,255,0.25);
+            transition: 0.3s ease;
+            box-shadow: 0 0 10px rgba(0,0,0,0.35);
+        }
+
+        .gallery img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0,238,255,0.55);
+        }
+
+        @media (max-width: 768px) {
+            .gallery img {
+                height: 200px;
+            }
+            .project-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        /* GITHUB BUTTON */
+        .github-btn-container {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .github-btn-container a {
+            display: inline-block;
+            padding: 1.1rem 2.5rem;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            background: var(--main-color);
+            color: #02101D;
+            border: 2px solid var(--main-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        /* underline only on hover */
+        .github-btn-container a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+        .github-btn-container a:hover::after {
+            width: 60%;
+        }
+
+        .github-btn-container a:hover {
+            background: transparent;
+            color: var(--main-color);
+        }
+
+        /* 🔥 SLIDING BACKGROUND EFFECT (Same as main site) */
+        .gradient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -9999;
+            pointer-events: none;
+
+            background: linear-gradient(
+                -45deg,
+                #02101D,
+                #032035,
+                #04344F,
+                #032035,
+                #02101D
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ REQUIRED FOR SLIDING BACKGROUND -->
+<div class="gradient-bg"></div>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="index.html" class="logo logo-icon">
+        <img src="images/navlogo.jpg" alt="Logo">
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html#projects" class="back-btn">← Back</a>
+    </nav>
+</header>
+
+<!-- PAGE CONTENT -->
+<section class="project-page">
+
+    <div class="title-wrapper">
+        <h1 class="project-title">Swiggy Dashboard Analysis</h1>
+    </div>
+
+    <!-- ALL CONTENT BELOW UNCHANGED -->
+    <h3>Overview</h3>
+    <p>
+        This project delivers a comprehensive analytical examination of Swiggy’s online food delivery ecosystem...
+    </p>
+
+    <p>
+        Through this analysis, Swiggy’s marketplace activities are broken down...
+    </p>
+
+    <h3>Objectives</h3>
+    <p>This project aims to explore Swiggy’s operational and consumer behavior patterns:</p>
+    <ul>
+        <li>Study customer purchasing behavior...</li>
+        <li>Analyze city-wise sales...</li>
+        <li>Evaluate restaurant performance...</li>
+        <li>Understand seasonal trends...</li>
+        <li>Support Swiggy in strategic planning...</li>
+    </ul>
+
+    <h3>Key KPIs</h3>
+    <ul>
+        <li>Total Orders: 149,000</li>
+        <li>Unique Users: 100,000</li>
+        <li>Top 10% Customer Spend: ₹724.92M</li>
+        <li>Total Ratings: 61,000</li>
+    </ul>
+
+    <h3>Insights</h3>
+    <ul>
+        <li>Veg avg price: ₹182 | Non-Veg: ₹231 | Others: ₹50</li>
+        <li>2018 saw the highest order quantity...</li>
+        <li>Top cities: Tirupati, Bangalore, Pune</li>
+    </ul>
+
+    <h3>User Behavior</h3>
+
+    <strong>Male (2020):</strong>
+    <ul>
+        <li>Top age group: 22–26</li>
+        <li>Students: highest spending category</li>
+        <li>Singles contributed largest segment</li>
+    </ul>
+
+    <strong>Female (2020):</strong>
+    <ul>
+        <li>Most active group: 22–26</li>
+        <li>Students + employees lead user share</li>
+        <li>Singles spent ₹41M</li>
+    </ul>
+
+    <h3>City Insights</h3>
+    <ul>
+        <li>Total Cities Analyzed: 821</li>
+        <li>Current Year Sales: ₹140M</li>
+        <li>Bikaner highest active user base</li>
+    </ul>
+
+    <h3>Restaurant Insights</h3>
+    <ul>
+        <li>Total restaurants: 1.48L | Avg rating: 4.0</li>
+        <li>High-sales cities: Bikaner & Pune</li>
+        <li>Domino’s consistently top-rated</li>
+        <li>Cuisine share breakdown...</li>
+    </ul>
+
+    <h3>Conclusion</h3>
+    <p>
+        This analysis highlights young adults (22–26) as Swiggy’s most valuable demographic...
+    </p>
+
+    <h3>Tech Used</h3>
+    <p>Power BI — DAX, Data Modelling, Dashboards</p>
+
+    <!-- SCREENSHOTS -->
+    <h3>Project Screenshots</h3>
+    <div class="gallery">
+        <img src="images/swiggy_1.png" alt="Screenshot 1">
+        <img src="images/swiggy_2.png" alt="Screenshot 2">
+        <img src="images/swiggy_3.png" alt="Screenshot 3">
+        <img src="images/swiggy_4.png" alt="Screenshot 4">
+        <img src="images/swiggy_5.png" alt="Screenshot 5">
+    </div>
+
+    <!-- GITHUB BUTTON -->
+    <div class="github-btn-container">
+        <a href="https://github.com/milind-tech97/Swiggy-Dashboard-Analysis" target="_blank">
+            View Project on GitHub ↗
+        </a>
+    </div>
+
+</section>
+</body>
+</html>

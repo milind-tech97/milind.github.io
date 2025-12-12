@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Review Authenticity Analysis (NLP)</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PAGE LAYOUT */
+        .project-page {
+            max-width: 950px;
+            margin: 14rem auto 8rem auto;
+            padding: 0 2rem;
+            font-size: 1.7rem;
+            line-height: 2.8rem;
+        }
+
+        /* TITLE */
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .project-title {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--main-color);
+            display: inline-block;
+        }
+
+        /* HEADINGS WITH UNDERLINE ON HOVER */
+        .project-page h3 {
+            color: var(--main-color);
+            font-size: 2.4rem;
+            margin-top: 3.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .project-page h3::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .project-page h3:hover::after {
+            width: 100%;
+        }
+
+        .project-page p,
+        .project-page ul {
+            margin-bottom: 1.6rem;
+        }
+
+        .project-page ul {
+            margin-left: 2rem;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            font-size: 1.8rem;
+            color: var(--main-color);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .back-btn::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover::after {
+            width: 100%;
+        }
+
+        /* UPDATED GALLERY — EQUAL SIZED IMAGES */
+        .gallery {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;            /* equal height for all images */
+            object-fit: contain;      /* keeps image readable */
+            background: #02101D;      /* fills space around contain images */
+            padding: 12px;
+            border-radius: 1.2rem;
+            border: 1px solid rgba(0,255,255,0.25);
+            box-shadow: 0 0 18px rgba(0,238,255,0.25);
+            transition: 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0,238,255,0.55);
+        }
+
+        /* GITHUB BUTTON */
+        .github-btn-container {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .github-btn-container a {
+            display: inline-block;
+            padding: 1.1rem 2.5rem;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            background: var(--main-color);
+            color: #02101D;
+            border: 2px solid var(--main-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .github-btn-container a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .github-btn-container a:hover::after {
+            width: 60%;
+        }
+
+        .github-btn-container a:hover {
+            background: transparent;
+            color: var(--main-color);
+        }
+
+        /* MOBILE */
+        @media(max-width: 768px){
+            .gallery img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo logo-icon">
+        <img src="images/navlogo.jpg" alt="Logo">
+    </a>
+    <nav class="navbar">
+        <a href="index.html#projects" class="back-btn">← Back</a>
+    </nav>
+</header>
+
+<section class="project-page">
+
+    <div class="title-wrapper">
+        <h1 class="project-title">Travel Review Authenticity Analysis (NLP)</h1>
+    </div>
+
+    <h3>Overview</h3>
+    <p>
+        User-generated travel reviews significantly influence how customers choose hotels, destinations,
+        and travel experiences. However, the rise of deceptive or artificially generated reviews creates
+        a challenge for platforms striving to maintain credibility. This project addresses that challenge
+        through advanced <b>NLP techniques</b> and <b>machine learning models</b> designed to distinguish genuine
+        feedback from manipulated ones.
+    </p>
+
+    <p>
+        The solution examines linguistic characteristics, sentiment signals, semantic patterns, and behavioral
+        features in text to build a robust classifier capable of identifying potentially fake or unreliable reviews.
+        The methodology emphasizes transparency, model explainability, and practical application for travel platforms
+        looking to preserve trust.
+    </p>
+
+    <h3>Objectives</h3>
+    <ul>
+        <li>Detect deceptive vs genuine reviews using supervised NLP models.</li>
+        <li>Perform linguistic analysis to identify word-level and sentence-level cues of deception.</li>
+        <li>Use TF-IDF and word embeddings to extract meaningful semantic patterns.</li>
+        <li>Conduct sentiment polarity and subjectivity analysis to quantify emotional exaggeration.</li>
+        <li>Develop classification pipelines using SVM, Logistic Regression, and Naïve Bayes.</li>
+        <li>Provide visualization dashboards to support interpretability and clarity.</li>
+    </ul>
+
+    <h3>Key Insights</h3>
+    <ul>
+        <li>Deceptive reviews often contain exaggerated emotional language or generic marketing-like tone.</li>
+        <li>Genuine reviews include specific experiences, contextual details, and descriptive cues.</li>
+        <li>Sentiment analysis reveals extreme polarity for fake reviews versus moderate, nuanced tone for genuine ones.</li>
+        <li>TF-IDF analysis highlights distinct vocabulary patterns between the two review types.</li>
+        <li>Text classification models consistently outperform simple rule-based methods.</li>
+    </ul>
+
+    <h3>Modeling Insights</h3>
+    <ul>
+        <li><b>SVM delivered the highest accuracy</b> due to its performance on high-dimensional TF-IDF vectors.</li>
+        <li>Logistic Regression offered strong interpretability and high precision scores.</li>
+        <li>Naïve Bayes performed efficiently on sparse data and was highly scalable.</li>
+        <li>Confusion matrices showed models were more effective at identifying fake reviews than borderline cases.</li>
+        <li>Feature importance analysis highlighted clusters of words strongly correlated with deceptive intent.</li>
+    </ul>
+
+    <h3>Conclusion</h3>
+    <p>
+        This NLP-based framework provides a scalable and efficient mechanism for identifying deceptive travel reviews.
+        By combining linguistic insights with machine learning, the model enhances the reliability of review platforms
+        and supports authentic customer engagement. When integrated into automated moderation systems, it helps
+        maintain trust, improve transparency, and safeguard brand reputation across the hospitality ecosystem.
+    </p>
+
+    <h3>Tech Used</h3>
+    <p>
+        Python, NLP, Scikit-Learn, TF-IDF, Word Embeddings, SVM, Logistic Regression,  
+        Matplotlib, Seaborn
+    </p>
+
+    <h3>Project Screenshots</h3>
+    <div class="gallery">
+        <img src="images/travel_1.png" alt="Screenshot 1">
+        <img src="images/travel_2.png" alt="Screenshot 2">
+        <img src="images/travel_3.png" alt="Screenshot 3">
+        <img src="images/travel_4.png" alt="Screenshot 4">
+        <img src="images/travel_5.png" alt="Screenshot 5">
+        <img src="images/travel_6.png" alt="Screenshot 6">
+        <img src="images/travel_7.png" alt="Screenshot 7">
+        <img src="images/travel_8.png" alt="Screenshot 8">
+    </div>
+
+    <div class="github-btn-container">
+        <a href="https://github.com/milind-tech97/Accessing-Authenticity-and-Providence-of-Online-Reviews-in-Travel-and-Leisure-Industry" target="_blank">
+            View Project on GitHub ↗
+        </a>
+    </div>
+
+</section>
+
+</body>
+</html>

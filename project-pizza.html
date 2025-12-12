@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Sales Analysis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PAGE LAYOUT */
+        .project-page {
+            max-width: 950px;
+            margin: 14rem auto 8rem auto;
+            padding: 0 2rem;
+            font-size: 1.7rem;
+            line-height: 2.8rem;
+        }
+
+        /* TITLE */
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .project-title {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--main-color);
+            display: inline-block;
+        }
+
+        /* HEADINGS WITH UNDERLINE ON HOVER */
+        .project-page h3 {
+            color: var(--main-color);
+            margin-top: 3.5rem;
+            font-size: 2.4rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .project-page h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            height: 2px;
+            width: 0%;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .project-page h3:hover::after {
+            width: 100%;
+        }
+
+        .project-page p,
+        .project-page ul {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-page ul {
+            margin-left: 2rem;
+        }
+
+        /* BACK BUTTON — SINGLE UNDERLINE ON HOVER */
+        .back-btn {
+            font-size: 1.8rem;
+            color: var(--main-color);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .back-btn::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover::after {
+            width: 100%;
+        }
+
+        /* FIXED SIZE GALLERY — OLD-STYLE CLEAN LOOK */
+        .gallery {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+.gallery img {
+    width: 100%;
+    height: auto;              /* FULL IMAGE — no compression */
+    max-height: 380px;         /* prevents giant images */
+    object-fit: contain;       /* keeps everything visible */
+    background: #02101D;       /* nice padding bg for mismatched sizes */
+    padding: 10px;
+    border-radius: 1.2rem;
+    border: 1px solid rgba(0,255,255,0.25);
+    box-shadow: 0 0 18px rgba(0, 238, 255, 0.25);
+    transition: 0.3s ease;
+}
+        .gallery img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0,238,255,0.55);
+        }
+        /* GITHUB BUTTON WITH UNDERLINE ON HOVER */
+        .github-btn-container {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .github-btn-container a {
+            display: inline-block;
+            padding: 1.1rem 2.5rem;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            background: var(--main-color);
+            color: #02101D;
+            border: 2px solid var(--main-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .github-btn-container a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease;
+        }
+
+        .github-btn-container a:hover::after {
+            width: 60%;
+        }
+
+        .github-btn-container a:hover {
+            background: transparent;
+            color: var(--main-color);
+        }
+
+        /* MOBILE RESPONSIVE FIX */
+        @media (max-width: 768px) {
+            .gallery img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="index.html" class="logo logo-icon">
+        <img src="images/navlogo.jpg" alt="Logo">
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html#projects" class="back-btn">← Back</a>
+    </nav>
+</header>
+
+<!-- PAGE CONTENT -->
+<section class="project-page">
+
+    <div class="title-wrapper">
+        <h1 class="project-title">Pizza Sales Analysis</h1>
+    </div>
+
+    <h3>Overview</h3>
+    <p>
+        This project provides a complete end-to-end analysis of a pizza restaurant’s sales performance,
+        revealing insights about customer demand, revenue distribution, menu strengths, and operational patterns.
+        Using Python and visualization tools, the analysis helps businesses identify opportunities to increase
+        profitability, streamline operations, and make informed menu decisions.
+    </p>
+
+    <p>
+        Through structured data cleaning, exploration, visualization, and performance breakdowns, this dashboard
+        highlights the most impactful metrics restaurant owners and analysts use to improve commercial outcomes.
+    </p>
+
+    <h3>Objectives</h3>
+    <ul>
+        <li>Analyze the total revenue and order distribution by pizza category and size.</li>
+        <li>Identify top-performing and underperforming pizzas.</li>
+        <li>Explore customer behavior across daily, hourly, and monthly patterns.</li>
+        <li>Understand category pairings and menu optimization opportunities.</li>
+        <li>Build actionable insights for menu planning, marketing, and staffing.</li>
+    </ul>
+
+    <h3>Key Insights</h3>
+    <ul>
+        <li>Large pizzas generate the maximum revenue across the board.</li>
+        <li>Classic and Supreme categories dominate the order volume.</li>
+        <li>Evening time (6 PM – 9 PM) shows peak ordering activity.</li>
+        <li>Specialty pizzas show lower demand and may require promotional redesign.</li>
+        <li>Menu engineering opportunities identified through contribution analysis.</li>
+    </ul>
+
+    <h3>Daily, Hourly & Monthly Trends</h3>
+    <ul>
+        <li><b>Daily:</b> High weekend traffic and consistent weekday demand.</li>
+        <li><b>Hourly:</b> Peak business hours align with evening dining habits.</li>
+        <li><b>Monthly:</b> Seasonal spikes during holidays and celebrations.</li>
+    </ul>
+
+    <h3>Conclusion</h3>
+    <p>
+        The Pizza Sales Analytics Dashboard provides a strong foundation for data-backed decision-making.
+        It clearly highlights customer preferences, operational strengths, and growth opportunities.
+        The visual analysis enables restaurants to optimize menu offerings, reduce waste, and strategically
+        improve overall business performance.
+    </p>
+
+    <h3>Tech Used</h3>
+    <p>Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly</p>
+
+    <!-- SCREENSHOTS -->
+    <h3>Project Screenshots</h3>
+    <div class="gallery">
+        <img src="images/pizza_1.png" alt="Screenshot 1">
+        <img src="images/pizza_2.png" alt="Screenshot 2">
+        <img src="images/pizza_3.png" alt="Screenshot 3">
+        <img src="images/pizza_4.png" alt="Screenshot 4">
+        <img src="images/pizza_5.png" alt="Screenshot 5">
+        <img src="images/pizza_6.png" alt="Screenshot 6">
+    </div>
+
+    <!-- GITHUB BUTTON -->
+    <div class="github-btn-container">
+        <a href="https://github.com/milind-tech97/Pizza-Sales-Analysis" target="_blank">
+            View Project on GitHub ↗
+        </a>
+    </div>
+
+</section>
+
+</body>
+</html>
